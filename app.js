@@ -12,6 +12,13 @@ chrome.contextMenus.create({
     contexts: ['selection'],
 })
 
+/* eslint-disable no-unused-vars */
+chrome.contextMenus.create({
+    id: `mecari-lookup`,
+    title: '振り仮名 "%s" on Mecari',
+    contexts: ['selection'],
+})
+
 const SEPARATOR = '--'
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
@@ -22,6 +29,11 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
         chrome.tabs.create({ url: url, index: tab.index + 1 })
     } else if (info.menuItemId === 'itaigi-lookup') {
         const url = `https://itaigi.tw/k/${encodeURIComponent(
+            info.selectionText,
+        )}`
+        chrome.tabs.create({ url: url, index: tab.index + 1 })
+    } else if (info.menuItemId === 'mecari-lookup') {
+        const url = `https://google.github.io/mecari/?input=${encodeURIComponent(
             info.selectionText,
         )}`
         chrome.tabs.create({ url: url, index: tab.index + 1 })
